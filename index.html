@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>蔡鹏 · 华东师范大学</title>
+  <style>
+    /* 简洁学术风格，仅用系统字体，无外部依赖 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: #f9fafc;
+      color: #1e293b;
+      line-height: 1.6;
+      padding: 2rem 1.5rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background-color: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      padding: 2.5rem 2rem;
+    }
+
+    /* 页眉区域 */
+    header {
+      border-bottom: 1px solid #e9edf2;
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      line-height: 1.2;
+      margin-bottom: 0.3rem;
+    }
+
+    .subtitle {
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: #475569;
+      margin-bottom: 0.25rem;
+    }
+
+    .affiliation {
+      font-size: 1.1rem;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .affiliation::before {
+      content: "📍";
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    /* 章节通用样式 */
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: #0f172a;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    /* 简介段落 */
+    #about p {
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
+
+    #about strong {
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+
+    /* 论文列表 */
+    .publist {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .publist li {
+      margin-bottom: 1.2rem;
+      padding-left: 1.8rem;
+      position: relative;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #2d3a4f;
+      border-left: 2px solid transparent;
+      transition: border-color 0.1s ease;
+    }
+
+    .publist li:hover {
+      border-left-color: #3b82f6;
+    }
+
+    /* 自定义序号 (类似 [1] 的样式，但使用CSS生成) */
+    .publist {
+      counter-reset: pub-counter;
+    }
+
+    .publist li {
+      counter-increment: pub-counter;
+    }
+
+    .publist li::before {
+      content: "[" counter(pub-counter) "]";
+      position: absolute;
+      left: 0;
+      color: #3b82f6;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    /* 作者名字加粗样式 (已在HTML中手动用strong标记，这里保证加粗) */
+    .publist li strong {
+      font-weight: 650;
+      color: #0c4a6e;
+      background-color: #f0f7ff;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* 底部 */
+    footer {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px dashed #d1d9e6;
+      font-size: 0.9rem;
+      color: #64748b;
+      text-align: right;
+    }
+
+    /* 移动端优化 */
+    @media (max-width: 600px) {
+      body {
+        padding: 1rem;
+      }
+      .container {
+        padding: 1.5rem 1rem;
+      }
+      h1 {
+        font-size: 2.2rem;
+      }
+      .subtitle {
+        font-size: 1.2rem;
+      }
+      h2 {
+        font-size: 1.5rem;
+      }
+      .publist li {
+        font-size: 0.95rem;
+        padding-left: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>蔡 鹏</h1>
+      <div class="subtitle">教授 · 博士生导师</div>
+      <div class="affiliation">华东师范大学 数据科学与工程学院</div>
+    </header>
+
+    <section id="about">
+      <h2>简介</h2>
+      <p>2015年6月加入华东师范大学数据科学与工程学院，在此之前先后就职于IBM中国研究院和百度（中国）有限公司。在VLDB、ICDE、SIGIR、ACL等国际顶级会议上发表多篇学术论文。</p>
+      <p><strong>研究方向：</strong>内存事务处理、基于机器学习技术的自适应数据管理系统。</p>
+      <p><strong>荣誉：</strong>曾获国家科技进步二等奖、教育部科技进步一等奖。</p>
+    </section>
+
+    <section id="publications">
+      <h2>发表论文</h2>
+      <ol class="publist">
+        <!-- 条目按照提供顺序，作者名中的 Peng Cai 已用 <strong> 突出 (保留原始空格/标点) -->
+        <li>Kecheng Luo, Ruiyang Ma, <strong>Peng Cai</strong> . Rainbow: Risk-aware Index Benefit Estimation Facing Out Of Distribution Workloads. SIGMOD 2026</li>
+        <li>Sijia Li, <strong>Peng Cai</strong> , Zhifan Zhang, Huiqi Hu, Rong Zhang, Xuan Zhou, Quanqing Xu, Chuanhui Yang. APQO: An Adaptive Framework for Parametric Query Optimization. SIGMOD 2026</li>
+        <li>Zhongwei Yue, Jun-Peng Zhu, <strong>Peng Cai</strong> , Xuan Zhou, Quanqing Xu and Chuanhui Yang. ESTune: Bayesian Uncertainty-Guided Early Stopping for Database Configuration Tuning. SIGMOD 2026</li>
+        <li>Jun-Peng Zhu, Boyan Niu, <strong>Peng Cai</strong>, Zheming Ni, Kai Xu, Jiajun Huang, Shengbo Ma, Bing Wang, Xuan Zhou, Guanglei Bao, Donghui Zhang, Liu Tang, Qi Liu. TiInsight: A SQL-based Automated Exploratory Data Analysis System with Large Language Models (Demo). SIGMOD 2026</li>
+        <li>Kecheng Luo，Sijia Li, Miaodong Shen，Yiqi Shen，PinShan Cao，<strong>Peng Cai</strong>，Xiang Wu, Kai Li,Jinlong Cai, Weiyuan Xu. Learned Root-Cause SQL Prioritization and Diagnosis for Complex Database Performance Issues. SIGMOD 2026</li>
+        <li>Jun-Peng Zhu, Lingfeng Zhang, <strong>Peng Cai</strong>, Xuan Zhou, Peisen Zhao, Xue Wang, Linpeng Tang. FDBKeeper: Enabling Scalable Coordination Services for Metadata Management using Distributed Key-Value Databases. VLDB 2025</li>
+        <li>Shihao Zhou, Qi Mao, Yi Cheng, Hongcheng Qi, Yilun Huang, <strong>Peng Cai</strong>, Jun-Peng Zhu. RedTAO: A Trillion-edge High-throughput Graph Store. SIGMOD 2025</li>
+        <li>Rongrong Zhang, Zhiwei Ye, Jun-Peng Zhu, <strong>Peng Cai</strong>, Xuan Zhou, Dunbo Cai, Ling Qian. HAWK: A Workload-driven Hierarchical Deadlock Detection Approach in Distributed Database System. VLDB 2025</li>
+        <li>Jun-Peng Zhu, Boyan Niu, <strong>Peng Cai</strong>, Zheming Ni, Jianwei Wan, Kai Xu, Donghui Zhang, Liu Tang, Qi Liu. Towards Automated Cross-domain Exploratory Data Analysis through Large Language Models. VLDB 2025</li>
+        <li>Kecheng Luo, Ruiyang Ma, <strong>Peng Cai</strong> ., Aoying Zhou, Zhiwei Ye, Dunbo Cai, Ling Qian. Guiding Index Tuning Exploration with Potential Estimation. ICDE 2025</li>
+        <li>Shanshan Huang, Zhiwei Ye, <strong>Peng Cai</strong>, Qiwen Dong. Model-Accuracy Aware Query Routing for Smart Logistics Service. ICDE 2025</li>
+        <li>Jun-Peng Zhu, Zhiwei Ye, Xiaolong He, <strong>Peng Cai</strong>, Xuan Zhou, Aoying Zhou, Dunbo Cai, Ling Qian, Kai Xu, Liu Tang, Qi Liu. SylphDB: An Active and Adaptive LSM Engine for Update-Intensive Workloads. ICDE 2025</li>
+        <li>Weiyuan Xu, Juntao Luo, Tao Huang, Kaixin Sui, Jie Geng, Qijun Ma, Isami Akasaka, Xiaoxue Shi, Jing Tang, <strong>Peng Cai</strong>. LogSage: An LLM-based framework for CI/CD failure detection and remediation with industrial validation. ASE 2025</li>
+        <li>Jun-Peng Zhu, <strong>Peng Cai</strong> , Boyan Niu, Zheming Ni, Kai Xu, Donghui Zhang, Liu Tang and Qi Liu. Chat2Query: A Zero-Shot Automatic Exploratory Data Analysis System with Large Language Models (Demo). ICDE 2024</li>
+        <li>Jun-Peng Zhu, <strong>Peng Cai</strong> , Kai Xu, Li Li, Yishen Sun, Shuai Zhou, Haihuang Su , Liu Tang and Qi Liu. AutoTQA: Towards Autonomous Tabular Question Answering through Multi-Agent Large Language Models. VLDB 2024</li>
+        <li>Zhongwei Yue, Shujian Peng, <strong>Peng Cai</strong> , Xuan Zhou, Huiqi Hu, Rong Zhang, Quanqing Xu and Chuanhui Yang. Functionality-Aware Database Tuning via Multi-Task Learning. ICDE 2024</li>
+        <li>Gan Peng, <strong>Peng Cai</strong> , Kaikai Ye, Kai Li, Jinlong Cai, Yufeng Shen, Han Su and Weiyuan Xu. Online Index Recommendation for Slow Queries. ICDE 2024</li>
+        <li>Yiqi Shen, Sijia Li, Miaodong Shen, <strong>Peng Cai</strong>  , Weiyuan Xu, Kai Li and Jinlong Cai. DB-MAGS: Multi-Anomaly Data Generation System for Transactional Databases (Demo). VLDB 2024</li>
+        <li>Jun-Peng Zhu, Zhiwei Ye, <strong>Peng Cai</strong>  , Donghui Wang, Fengyan Zhang, Dunbo Cai and Ling Qian. Log Replaying for Real-Time HTAP: An Adaptive Epoch-based Two-Stage Framework. ICDE 2024</li>
+      </ol>
+    </section>
+
+    <footer>
+      <!-- 根据论文年份推测最近更新，无动态功能仅作标识 -->
+      <span>📅 最后更新 · 2026年3月</span>
+    </footer>
+  </div>
+</body>
+</html>
